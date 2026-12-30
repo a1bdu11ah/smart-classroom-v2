@@ -1,0 +1,70 @@
+﻿.cs-login {
+  --base:#08090a; --surface:#101113; --elevated:#151619; --edge:#26272b;
+  --text:#f7f8f8; --secondary:#8a8f98; --muted:#62666d; --primary:#5e6ad2; --hover:#717be0;
+  min-height:100svh; background:var(--base); color:var(--text); font:400 15px/1.5 'Inter Variable',Inter,sans-serif;
+  display:grid; isolation:isolate; position:relative; overflow:clip; color-scheme:dark;
+}
+.cs-login::before { content:''; pointer-events:none; position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(ellipse at 27% 64%,#51499629,transparent 43%),radial-gradient(ellipse at center,transparent 50%,#0005); }
+.cs-shell { width:min(1440px,100%); margin:auto; display:grid; grid-template-columns:55% 45%; align-items:center; }
+.cs-intro { min-width:0; position:relative; isolation:isolate; padding:32px clamp(28px,5vw,80px); border-right:1px solid var(--edge); }
+.cs-intro::before { content:''; position:absolute; inset:0; z-index:-1; background-image:linear-gradient(#ababff09 1px,transparent 1px),linear-gradient(90deg,#ababff09 1px,transparent 1px); background-size:40px 40px; mask-image:radial-gradient(ellipse at 50% 60%,black,transparent 78%); }
+.cs-brand,.cs-preview-title,.cs-tile h2,.cs-stat,.cs-analytics,.cs-input,.cs-submit,.cs-roles,.cs-roles button,.cs-divider,.cs-assignment { display:flex; align-items:center; }
+.cs-brand { gap:10px; font-size:20px; font-weight:610; letter-spacing:-1px; }
+.cs-mark { display:inline-block; width:26px; height:29px; background:linear-gradient(135deg,#d2cfff,#8185df); clip-path:polygon(0 25%,50% 0,100% 25%,50% 50%,50% 66%,100% 41%,100% 69%,50% 96%,0 70%,0 42%,34% 59%,34% 42%); }
+.cs-heading { margin:clamp(22px,4vh,48px) 0 28px; animation:cs-enter .38s ease-out both; }
+.cs-product { font-size:10px; letter-spacing:.19em; color:#adaee1; font-weight:650; }
+.cs-heading h1 { margin:12px 0 16px; font-size:clamp(56px,5vw,64px); line-height:1; letter-spacing:-.065em; font-weight:550; }
+.cs-heading p,.cs-card>p { color:var(--secondary); margin:0; }
+.cs-heading p { max-width:410px; }
+.cs-preview { display:grid; grid-template-columns:1fr 1.25fr; gap:8px; padding:12px; max-width:490px; border:1px solid #454353; border-radius:12px; background:linear-gradient(150deg,#1c1b26,var(--surface) 65%); box-shadow:0 20px 65px #554fa322; transform:perspective(1000px) rotateY(5deg) rotateZ(-2deg); mask-image:linear-gradient(155deg,black 71%,#000b); animation:cs-reveal .55s .1s both; }
+.cs-preview-title,.cs-assignment,.cs-analytics { grid-column:1/-1; }
+.cs-preview-title { gap:10px; font-size:11px; color:#bec0cb; padding:0 4px 5px; }
+.cs-preview-title .cs-mark { width:12px; height:14px; }
+.cs-preview-title span,.cs-assignment span { color:var(--secondary); }
+.cs-tile,.cs-assignment { padding:12px 16px; background:var(--elevated); border:1px solid var(--edge); border-radius:8px; }
+.cs-tile h2 { margin:0 0 8px; gap:7px; font-size:11px; font-weight:500; color:#b6b7c1; }
+.cs-tile svg { color:#a6a8e3; }
+.cs-stat,.cs-analytics { justify-content:space-between; }
+.cs-stat strong { font-size:29px; line-height:1; letter-spacing:-.05em; }
+.cs-stat strong span { font-size:16px; }
+.cs-meter { background:var(--edge); height:3px; margin-top:10px; }
+.cs-meter i { display:block; width:96%; height:100%; background:#9b9ede; }
+.cs-schedule div,.cs-assignment { font-size:11px; }
+.cs-schedule time { margin-right:8px; color:var(--secondary); }
+.cs-preview b { font-weight:500; }
+.cs-analytics h2 { margin-bottom:2px; }
+.cs-bars { display:flex; gap:5px; align-items:flex-end; height:34px; width:37%; border-bottom:1px solid #484858; }
+.cs-bars i { flex:1; background:linear-gradient(#9699e1,#525781); border-radius:2px 2px 0 0; }
+.cs-assignment { gap:10px; }.cs-assignment time { margin-left:auto; color:#b7b8cb; }
+.cs-card { width:min(392px,calc(100% - 64px)); margin:auto; animation:cs-enter .42s .06s both; }
+.cs-card h2 { font-size:32px; font-weight:570; letter-spacing:-.05em; margin:0 0 4px; }
+.cs-card form { margin-top:28px; }
+.cs-card label { color:#d5d6db; font-size:13px; font-weight:500; margin:16px 0 6px; }
+.cs-input { border:1px solid #393a40; background:var(--surface); border-radius:8px; padding:0 12px; height:48px; gap:10px; color:var(--secondary); transition:border-color .15s,box-shadow .15s; }
+.cs-input:focus-within { border-color:var(--hover); box-shadow:0 0 0 3px #717be027; }
+.cs-input svg { width:16px; flex:none; }
+.cs-input input { color:var(--text); outline:none; border:none; font-size:16px; background:transparent; padding:0; height:100%; }
+.cs-input input::placeholder { color:var(--secondary); }
+.cs-input button { display:grid; place-items:center; background:transparent; color:inherit; padding:8px; }
+.cs-submit,.cs-roles button { justify-content:center; gap:8px; transition:background .15s,transform .15s; }
+.cs-submit { margin-top:24px; background:var(--primary); height:46px; width:100%; color:white; }
+.cs-submit:hover { background:var(--hover); filter:none; }
+.cs-card button:active { transform:translateY(1px); }
+.cs-card button:focus-visible { outline:2px solid #b0b6ff; outline-offset:3px; }
+.cs-divider { gap:12px; font-size:12px; margin:24px 0 12px; color:var(--secondary); }
+.cs-divider::before,.cs-divider::after { content:''; flex:1; height:1px; background:var(--edge); }
+.cs-roles { gap:8px; }.cs-roles button { flex:1; background:var(--surface); border:1px solid var(--edge); color:#d2d3da; font-size:12px; padding:10px 4px; }
+.cs-roles button:hover { background:#212229; }.cs-error { color:#ffb3b3; margin:12px 0; }
+.cs-spinner { animation:cs-spin .8s linear infinite; }
+@keyframes cs-spin { to { transform:rotate(360deg); } }
+@keyframes cs-enter { from { opacity:0; transform:translateY(5px); } }
+@keyframes cs-reveal { from { opacity:0; } }
+@media(max-width:760px) {
+  .cs-shell { grid-template-columns:1fr; gap:28px; padding:28px 20px; max-width:432px; }
+  .cs-intro { padding:0; border:0; }.cs-preview { display:none; }
+  .cs-heading { margin:20px 0 0; }.cs-heading h1 { font-size:clamp(36px,8vw,48px); margin:8px 0; }.cs-heading br { display:none; }
+  .cs-card { width:100%; padding-top:22px; border-top:1px solid var(--edge); }.cs-card h2 { font-size:28px; }
+}
+@media(min-width:761px) and (max-height:650px) { .cs-intro { padding-block:16px; }.cs-heading { margin:14px 0; }.cs-assignment { display:none; } }
+@media(prefers-reduced-motion:reduce) { .cs-login *, .cs-login *::before { animation:none; transition:none; } }
